@@ -1,0 +1,54 @@
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lista.test; s=a1; t=1796680225;
+ b=i41rfVQG67qXrkL9xNI7NgHeXH5yE0VNYgk70/nU2UuiXULN1GsYglm+BvJY26yvbBD5u
+ 7Zt54jO6erTva+MfcIWFMICjWm4U8KQ/UySnng1WuMrCWjcUZnNpfi+AhkqZf8fzAnQO+7r
+ 9lFgmvVAgNu2PH94mTH4ll67czVwLQklzMcPDe4OEmGRw7t1HOeiuoakgm4M2rKuvHC+bt+
+ EL9VoBIafEqzMxbWYcrs0HEobpDJZKN9X9FA1RtnhiEGpeHo/XN3aQk6LCge2kKa8cWCplH
+ mx5vquzKm9UkH0cpBqedNOjmTFq3li4TpFattLBKnhwZPXZDWb5/jBrUjCxg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lista.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=NtBOULUFgwTyNaAU+2L/r0owF2oQUU5oKfLJhGQ3XO0=;
+ b=bJiuAe+6jFZfeaFLfDYdBtl10av1Zt5fbIQ2olOqt8vg0CgziGlUJijPM5WdQyjf+jnHl
+ z0AOuNd868NRnLonE1OVs6RINrMRtcAshCHFRknufZiYg8GYm2SFcv/5oSEejMY7VybcAXD
+ r/SMLsHxM7kOmbhyiyodPHas4jq6Q9iifHwWcLmGhQeBmzgS7YOgXuKenuSkpy6UFIxWqvN
+ m61ejqpJorIzJ/YhVanrqNmMpP6zImMeIOW8HrzVGUN2FSavTsAwNOVBpTX9FXA9qxGjECQ
+ EGXlF2/dSMw43OGlfqAW6oraq3BImbuO7ER5kSakCwPt6IfaXTzV+YUdzGZw==
+ARC-Authentication-Results: i=2; lista.test; dkim=fail header.d=pass.test;
+  arc=pass
+Authentication-Results: lista.test; dkim=fail header.d=pass.test; arc=pass
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=reenvio.test; s=a1; t=1796680225;
+ b=fRhMLZPu6pLd1sVG3ioh3d97+RLvO7iuFtWY0rtYAz/dgIYtExWbZCilmb0plOuQ//ilP
+ VXRv2bBdceSnHwGBm1ajLFsfsZduZXodJSnXfMLPNnGl5X79vFpl4/wHaFyiMrswJig4T5b
+ CC1DKuuTtr37/CyaH1kT4CfinnFxPoBXMSdd0VKlICMFaH5o0VCMEN7ckBlctptM0A1rE4w
+ 0tFZwDtZnN6LliPOju416rfJUHJj4mlunaK4smWu6pAAaRve1OakJ9QN8N3Zn9CvbFVePLa
+ X6h+Mea933ECiDKftqVC2lpTraVDIaGZ8vvk2+4+Ep45U4HbU+opkzGLU/dg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=reenvio.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=NtBOULUFgwTyNaAU+2L/r0owF2oQUU5oKfLJhGQ3XO0=;
+ b=P1M04lTPcPU7fFgMmzouREXDw5ke6/8qATyTMVZy1eHDK5+C6g8ehicKUyhSt2blnrK+B
+ R4Wx3y9uJTMQlaNg5r6yVyaDGPqMBZEJIuVIs+qGR9uldkheFDPVGQCR8fdzs7WqAWq/vXx
+ dQn+W7PJRygNIbj36KIl6bH8b+W1Fvv6IYbj1itWw3yF8W2c3XH1zNUULIqzH35K22fRqB9
+ Gh+W2+ze9SOb6CvWhzPFr05oo+e/d2kqR5AzVhsyC9eM7H1NG+PHH60rTT6Xp3DOkc7HwVS
+ Sa1R/2C0reaBROxO1qoZdgXNHg7Wq4ljV7SDQG0uy536rlUMsrZzle8D29KQ==
+ARC-Authentication-Results: i=1; reenvio.test; dkim=pass header.d=pass.test;
+  arc=none
+Authentication-Results: reenvio.test; dkim=pass header.d=pass.test; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680225; h=from : to : subject :
+ date : message-id; bh=NtBOULUFgwTyNaAU+2L/r0owF2oQUU5oKfLJhGQ3XO0=;
+ b=13hYNZxZWtj0vYCn990kyD2dc9KYoJ9P4LFhqUEuBqZVcVMGCsy/Km2JvkGvnB2ubyP2+
+ yze5LkOCQpjchuAmyC+yRDSKrHZDNhJc+b9DCY5IlYZ0NNq3eXuAmtlGAnWcVR0Ue31NH/2
+ uoD/OVxfgUf/82u+o6bhkTGpjlmGrkZViZN41DIPiVMQmVF2DCPnqqvaw1zdezplTTbuoXB
+ ULKb0PhPTb50A9OT/A9cGCPRmFVrykioo1E6m3Qbi7KwkS+26Zp9dvRRApfrbr2wxHgXWXy
+ eWoB1uJGZGL/eMX2nNhKKIk1Vra04FWu8YMbhMohLvvoAtrvsWc1YVazpSzg==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: [a] caso arc-dos-saltos
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <arc-dos-saltos@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso arc-dos-saltos.
+Segunda línea con acentos: ñandú.

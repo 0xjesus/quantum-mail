@@ -1,0 +1,153 @@
+# Zona DNS de prueba del corpus (solo llaves públicas). Generada por scripts/gen-auth-corpus.sh.
+servfail = ["caida._domainkey.pass.test", "temp.test"]
+
+[[record]]
+name = "r1._domainkey.pass.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9Ripu3EnGLXX/DM8oiVynkJUsU/EHYzwj8wF51K/x6t4BALRzOrwTPQzsdnDCiRO1ba5a1A408w0HKHJkHr6iRT8x6sguhya2tCS1aEHkbPwL7Yn7QFe/Doyvxn+NaM8V0aimBOPMAZAses5Ycv8wFZg6rQ86GsaDdF5tCyhify2hjtm86KAZIR9dKnS8awc0w8h7ZbQ2OygUhiK+e1MrVDq5Xgc/yAPZjZ3jPxFr425NZ5D9Z+ZnIPEbL7mwvhbjpBF1E/sAazPlBlYT0dafSDBH/mE21YP8e+sZLoyrvwoKPvfWekgUbtMpmCai1gDXGxpjegYE79Vi95zVQnudQIDAQAB"
+
+[[record]]
+name = "e1._domainkey.pass.test"
+type = "TXT"
+value = "v=DKIM1; k=ed25519; p=M+vCmjPbIpgK58s4aTNzogOyUbJtwgLkXnaFAy3GMIA="
+
+[[record]]
+name = "revocada._domainkey.pass.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p="
+
+[[record]]
+name = "r1._domainkey.mail.pass.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+I5GfaTAaGJwoDYeQ8pNZqj0GUg5/6r2G2VuVbigw+ehxdBwE01N7xB+Cuy8s0Y5g68za0qsKirHZezDF3JKl/l7BFcLliKHOVHH18vR+1YjAjk/T4Y9gf02OpUPUwtGXlBJMpxKa4yi1osnCvwHuFuroG4k7ltm2+sR8oCexnAlQgrEVv4e6ACEyKKlMJ5m1rzM1N1pkQCGDhatNMGyvzkxEf55bWJ7Dx7crel8xCZnvO4WgCMv2j0TnXc6qOlynIYDcslrWQNyR3Ooq6whfUOpmJ5XTQLV/zwHeUASR78a0bMb41RbYvVKDDmTW6NomZpddon3irupR8CQjFreCwIDAQAB"
+
+[[record]]
+name = "r1._domainkey.mail.strict.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6Q/zK1KBnJwRNFQGen0Ha/1UaYln2vx/LQZvsUpo46rjmm/ijpv//wZINJTyZ7IQ3P7K0tXC9fm9A1XwoA+ulVbAEheZQ7W9nLXeGFirxlpgkBQewyPGSN8Ul6xw4FoAz7ZSZgPNdx5EwuRt1UyWQpHCfW2ye/rfKfHYUOw1LqdGu22EnpXt+q+bTiHJvHAx9j/qr0Rv4MPxdCwbF1e4N50H8WySj6Mdl+ShC6uFRNEuSebFGajocZemLFtYWGwyJz7p3YH4bBuwgpuFIDvOCvaJa6/U+MxBl/8QLhAfBs8vnyLr0wyrZP3f2uiIE75ocGjdhoxR5HdP6U0mDK2XXQIDAQAB"
+
+[[record]]
+name = "a1._domainkey.reenvio.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoMJpRVNJEiZegA9CndcMPSsk/YKLNyotDACG/h4+3KVjqRfF02CsDf6VBq7ZAFxmNZECKcPFxkriMoBGQCBebxQomVUXC2t8Nh+LKH0i3GJAOPkIYUyO2R0c3B5fskVHe/GRdJQhjbo8jAzWr9qeoqMzDfCjmuBjulkx72+iCTzzxfLkByG+zXqlhsrgX+qOO5BJUpnVqx3AHnqUsoclQozLbH69SO7s3nVAaC5LvMlglZsFE/f1UmRnQyavrB5xY6IB+16lBBdPnKNYesE1NWpf41u1vB6jaZZXZTbI2W+chR1zetLu3S67Xh1RCEcwMKLRSG4Csv5eERgxrin/fQIDAQAB"
+
+[[record]]
+name = "a1._domainkey.lista.test"
+type = "TXT"
+value = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk9SM1Fs4B9nh5W1YvVa9M0CDUBbUczjpAf2DkXo3ieS+RuKFyQhca+XgRst2zaT0KsyW++2p9DAoEXPVVttIFPtM0RG0rUzuQ1OsCPwI7yvba7Fh83vM5do1gJaTyVMZfF1LDVQMfhzl3nUVRlIYBNzB1cRRj0LlH5XnBf1ucNNpNCQFNj4qxF9PUd81cxsCR0uesUBlG+lAgFDiUJCdsL/2AbhbQymNJteUvyST8OPrhk0dJ0NTL8bEh7ObCFbJyOFBUzETiPpTo4qjlTGqvmRO+URwkrYtyq+H82Vo8jhZW2J1wfsw7LBMKhxvAbtCZ9JXNchhwYoXou03ucXVhwIDAQAB"
+
+[[record]]
+name = "pass.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.10 -all"
+
+[[record]]
+name = "_dmarc.pass.test"
+type = "TXT"
+value = "v=DMARC1; p=reject"
+
+[[record]]
+name = "mx.pass.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.10 -all"
+
+[[record]]
+name = "soft.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.10 ~all"
+
+[[record]]
+name = "neutral.test"
+type = "TXT"
+value = "v=spf1 ?all"
+
+[[record]]
+name = "nospf.test"
+type = "A"
+value = "192.0.2.10"
+
+[[record]]
+name = "perm.test"
+type = "TXT"
+value = "v=spf1 -all"
+
+[[record]]
+name = "perm.test"
+type = "TXT"
+value = "v=spf1 +all"
+
+[[record]]
+name = "incl.test"
+type = "TXT"
+value = "v=spf1 include:_spf.pass.test -all"
+
+[[record]]
+name = "_spf.pass.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.0/24 -all"
+
+[[record]]
+name = "amech.test"
+type = "TXT"
+value = "v=spf1 a:smtp.amech.test -all"
+
+[[record]]
+name = "smtp.amech.test"
+type = "A"
+value = "192.0.2.10"
+
+[[record]]
+name = "mxmech.test"
+type = "TXT"
+value = "v=spf1 mx -all"
+
+[[record]]
+name = "mxmech.test"
+type = "MX"
+value = "10 mx.mxmech.test"
+
+[[record]]
+name = "mx.mxmech.test"
+type = "A"
+value = "192.0.2.10"
+
+[[record]]
+name = "redir.test"
+type = "TXT"
+value = "v=spf1 redirect=pass.test"
+
+[[record]]
+name = "strict.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.10 -all"
+
+[[record]]
+name = "_dmarc.strict.test"
+type = "TXT"
+value = "v=DMARC1; p=reject; adkim=s; aspf=s"
+
+[[record]]
+name = "quar.test"
+type = "TXT"
+value = "v=spf1 ip4:192.0.2.10 -all"
+
+[[record]]
+name = "_dmarc.quar.test"
+type = "TXT"
+value = "v=DMARC1; p=quarantine"
+
+[[record]]
+name = "_dmarc.org.test"
+type = "TXT"
+value = "v=DMARC1; p=none; sp=reject"
+
+[[record]]
+name = "reenvio.test"
+type = "TXT"
+value = "v=spf1 ip4:203.0.113.5 -all"
+
+[[record]]
+name = "lista.test"
+type = "TXT"
+value = "v=spf1 ip4:203.0.113.6 -all"
+

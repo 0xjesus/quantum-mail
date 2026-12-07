@@ -1,0 +1,26 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=nokey; t=1796680224; h=from : to : subject
+ : date : message-id; bh=5FE3j/6jH3LYIHxvg3wANhsRxjNHkk9LVUaXinz0b5A=;
+ b=0zLHxEGJEFeaVPRHUg/hxIcxKs5jjurgDn++vWyg/LI4B1kKwoTejmnyNmgsLli9K/oEZ
+ 4NkFu83zYOnPqi+LBjSdZE7kia7bX34R0xTS6qpzWO7CPuIHbH1SKyrbSnabB8aNGX5svcE
+ 9ZN2pErYlAjdAjsq8oqSTCwDHKRWePg9CUgpENRLMA4Fo1l1L2FiPNfZr306tEzyjDz7N/u
+ Hlhbc3ebcae1lQDDsze40YZbKyCCMQxLJRvJ8XL/8iSgMxUSmx9LdGOnE48+NKkmQKihjij
+ SX3hsgmDgaFOFlG4LcyKkKcFi0B3O8jbi7sMC5s0JPBNizdlTHrjBJixwHbA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=5FE3j/6jH3LYIHxvg3wANhsRxjNHkk9LVUaXinz0b5A=;
+ b=5XdF5oHI4fo/YK/yY0WdX5vjPnVeMOcSxoW3PAZrycKEzQBHMlMvycRjWrIufnkO/dFZL
+ ASkbpqqG6HRrK5dryGoz/HoHmuBkPxKD8cIXDsmOQtZuOirNtE3aOSA53svobZEShdZIOXu
+ gsdGLeABu1SOGr9koOEbNb8SDSzWkFHIjIhrruSnp0p7GqOvgDPrvt3/DbRPnEQYr08p1oj
+ dhTV1rRdJPyMwI3D6q3GaK8TEsYsHbWXByLXbOcgY4epEx0SxjwPjiOtSlFE/lOPei4XXKA
+ ekVY3FhNwgFBdxk0GwXh/AGr00lSh3tjkLCm3EkuguNJym73tqzVW9UD0Fgw==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-dos-firmas
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-dos-firmas@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-dos-firmas.
+Segunda línea con acentos: ñandú.

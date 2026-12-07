@@ -1,0 +1,99 @@
+# Entorno de interoperabilidad local. Puertos publicados solo en 127.0.0.1 y en la banda de devhost:
+#   7296 Postfix SMTP · 7297 Dovecot IMAP · 7299 Mailpit web · 7311 Mailpit SMTP · 7292 quantum-mail SMTP
+# quantum-mail y su DNS de prueba (perfil "qm") usan el binario estático de target/x86_64-unknown-linux-musl.
+name: qm-interop
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27.11
+    ports: ["127.0.0.1:7299:8025", "127.0.0.1:7311:1025"]
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_MAX_MESSAGES: "20000"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      retries: 30
+  postfix:
+    build: .
+    image: qm-interop-tools
+    command: ["postfix-entrypoint"]
+    environment:
+      RELAYHOST: "${QM_POSTFIX_RELAYHOST:-[mailpit]:1025}"
+      TRANSPORT: "${QM_POSTFIX_TRANSPORT:-}"
+    ports: ["127.0.0.1:7296:25"]
+    depends_on: [mailpit]
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "25"]
+      interval: 2s
+      retries: 30
+  dovecot:
+    image: qm-interop-tools
+    command: ["dovecot", "-F"]
+    ports: ["127.0.0.1:7297:143"]
+    depends_on: [postfix]
+    healthcheck:
+      test: ["CMD-SHELL", "printf 'a LOGOUT\\r\\n' | nc -w 3 127.0.0.1 143 | grep -q '^\\* OK'"]
+      interval: 2s
+      retries: 30
+  tools:
+    image: qm-interop-tools
+    command: ["sleep", "infinity"]
+    depends_on: [postfix]
+    volumes: ["./:/interop:ro"]
+  # Relevo de pruebas para la salida (hace de proveedor de envío): exige STARTTLS y credencial.
+  relevo:
+    image: axllent/mailpit:v1.27.11
+    profiles: ["qm"]
+    environment:
+      MP_SMTP_AUTH: "usuario-relevo:clave-relevo-de-prueba"
+      MP_SMTP_TLS_CERT: /tls/relevo.pem
+      MP_SMTP_TLS_KEY: /tls/relevo.key
+      MP_SMTP_REQUIRE_STARTTLS: "true"
+      MP_MAX_MESSAGES: "20000"
+    volumes: ["./out/tls:/tls:ro"]
+    networks:
+      default:
+        ipv4_address: 10.231.72.30
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      retries: 30
+  qm-dns:
+    image: alpine:3.22
+    profiles: ["qm"]
+    # La zona la arma scripts/interop-smtp.sh preparar: la fija del repo más las llaves DKIM públicas de la corrida.
+    command: ["/qm/qm-test-dns", "/interop/out/zone.toml", "0.0.0.0:53"]
+    volumes: ["../target/x86_64-unknown-linux-musl/release:/qm:ro", "./:/interop:ro"]
+    networks:
+      default:
+        ipv4_address: 10.231.72.53
+  quantum-mail:
+    image: alpine:3.22
+    profiles: ["qm"]
+    user: "${QM_UID:-1000}:${QM_GID:-1000}"
+    command: ["/qm/quantum-mail", "serve", "--config", "/interop/qm/quantum-mail.toml"]
+    environment:
+      QM_LOG: "${QM_LOG:-info}"
+    volumes:
+      - "../target/x86_64-unknown-linux-musl/release:/qm:ro"
+      - "./:/interop:ro"
+      - "./out/qm-data:/data"
+      - "./out/qm-key:/qmkey:ro"
+      - "./out/tls:/tls:ro"
+    ports: ["127.0.0.1:7292:2525"]
+    cpus: 2
+    mem_limit: 256m
+    depends_on: [qm-dns, relevo]
+    networks:
+      default:
+        ipv4_address: 10.231.72.25
+    healthcheck:
+      test: ["CMD-SHELL", "nc -w 2 127.0.0.1 2525 </dev/null | grep -q '^220'"]
+      interval: 1s
+      retries: 30
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${QM_INTEROP_SUBNET:-10.231.72.0/24}"

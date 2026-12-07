@@ -1,0 +1,29 @@
+[package]
+name = "qm-imap"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+qm-observe.workspace = true
+imap-codec = { version = "=2.0.0-alpha.10", features = ["ext_id", "ext_namespace", "ext_utf8"] }
+qm-store.workspace = true
+qm-types.workspace = true
+qm-auth.workspace = true
+tokio = { workspace = true, features = ["net", "io-util", "time", "sync", "rt", "macros"] }
+tokio-rustls.workspace = true
+tracing.workspace = true
+rusqlite.workspace = true
+base64.workspace = true
+mail-parser.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["full"] }

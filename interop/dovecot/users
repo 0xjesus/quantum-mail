@@ -1,0 +1,4 @@
+alice@example.test:{PLAIN}alice-sintetica
+bob@example.test:{PLAIN}bob-sintetico
+origen@example.test:{PLAIN}origen-sintetico
+destino@example.test:{PLAIN}destino-sintetico

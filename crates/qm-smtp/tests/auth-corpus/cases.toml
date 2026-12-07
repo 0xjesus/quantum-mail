@@ -1,0 +1,376 @@
+# Veredictos esperados (por construcción, según los RFC). Generado por scripts/gen-auth-corpus.sh.
+
+[[case]]
+file = "01-spf-pass.eml"
+ip = "192.0.2.10"
+helo = "mx.pass.test"
+mail_from = "ana@pass.test"
+spf = "pass"
+dkim = []
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "02-spf-fail.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = []
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "03-spf-softfail.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@soft.test"
+spf = "softfail"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "04-spf-neutral.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@neutral.test"
+spf = "neutral"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "05-spf-none.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@nospf.test"
+spf = "none"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "06-spf-permerror.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@perm.test"
+spf = "permerror"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "07-spf-temperror.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@temp.test"
+spf = "temperror"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "08-spf-include.eml"
+ip = "192.0.2.55"
+helo = "mx.incl.test"
+mail_from = "ana@incl.test"
+spf = "pass"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "09-spf-a.eml"
+ip = "192.0.2.10"
+helo = "smtp.amech.test"
+mail_from = "ana@amech.test"
+spf = "pass"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "10-spf-mx.eml"
+ip = "192.0.2.10"
+helo = "mx.mxmech.test"
+mail_from = "ana@mxmech.test"
+spf = "pass"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "11-spf-redirect-fail.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@redir.test"
+spf = "fail"
+dkim = []
+dmarc = "none"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "12-spf-helo-remitente-nulo.eml"
+ip = "192.0.2.10"
+helo = "mx.pass.test"
+mail_from = ""
+spf = "pass"
+dkim = []
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "13-dkim-rsa.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "14-dkim-ed25519.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "15-dkim-simple.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "16-dkim-cuerpo-cambiado.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["neutral"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "17-dkim-asunto-cambiado.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["fail"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "18-dkim-sin-llave.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["permerror"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "19-dkim-llave-revocada.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["permerror"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "20-dkim-dns-caido.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["temperror"]
+dmarc = "temperror"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "21-dkim-dos-firmas.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["permerror", "pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "22-dkim-tercero.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "23-dkim-subdominio-relajado.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@pass.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "24-dmarc-estricto.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@strict.test"
+spf = "fail"
+dkim = ["pass"]
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "25-dmarc-spf-alineado.eml"
+ip = "192.0.2.10"
+helo = "mx.quar.test"
+mail_from = "ana@quar.test"
+spf = "pass"
+dkim = []
+dmarc = "pass"
+policy = "quarantine"
+arc = "none"
+
+[[case]]
+file = "26-dmarc-cuarentena.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@quar.test"
+spf = "fail"
+dkim = []
+dmarc = "fail"
+policy = "quarantine"
+arc = "none"
+
+[[case]]
+file = "27-dmarc-spf-no-alineado.eml"
+ip = "192.0.2.55"
+helo = "mx.incl.test"
+mail_from = "rebotes@incl.test"
+spf = "pass"
+dkim = []
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "28-dmarc-politica-subdominio.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@sub.org.test"
+spf = "none"
+dkim = []
+dmarc = "fail"
+policy = "reject"
+arc = "none"
+
+[[case]]
+file = "29-dmarc-p-none.eml"
+ip = "198.51.100.7"
+helo = "mx.malo.test"
+mail_from = "ana@org.test"
+spf = "none"
+dkim = []
+dmarc = "fail"
+policy = "none"
+arc = "none"
+
+[[case]]
+file = "30-arc-lista-de-correo.eml"
+ip = "203.0.113.5"
+helo = "mx.reenvio.test"
+mail_from = "rebotes@reenvio.test"
+spf = "pass"
+dkim = ["fail"]
+dmarc = "fail"
+policy = "reject"
+arc = "pass"
+
+[[case]]
+file = "31-arc-cambiado-despues.eml"
+ip = "203.0.113.5"
+helo = "mx.reenvio.test"
+mail_from = "rebotes@reenvio.test"
+spf = "pass"
+dkim = ["neutral"]
+dmarc = "fail"
+policy = "reject"
+arc = "fail"
+
+[[case]]
+file = "32-arc-dos-saltos.eml"
+ip = "203.0.113.6"
+helo = "mx.lista.test"
+mail_from = "rebotes@lista.test"
+spf = "pass"
+dkim = ["fail"]
+dmarc = "fail"
+policy = "reject"
+arc = "pass"
+
+[[case]]
+file = "33-arc-sello-roto.eml"
+ip = "203.0.113.5"
+helo = "mx.reenvio.test"
+mail_from = "rebotes@reenvio.test"
+spf = "pass"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "fail"
+
+[[case]]
+file = "34-arc-sin-cambios.eml"
+ip = "203.0.113.5"
+helo = "mx.reenvio.test"
+mail_from = "rebotes@reenvio.test"
+spf = "pass"
+dkim = ["pass"]
+dmarc = "pass"
+policy = "reject"
+arc = "pass"
+

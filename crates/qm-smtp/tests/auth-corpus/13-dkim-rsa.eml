@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=HjQihmdHNgqTkeMkbX1Y0EnU013bmEzMurdp3EaX/5s=;
+ b=WadNGlAcGuXMo4zTsn4rQQGPxkXkpt3qCeWv/5Z3wMXoYrD41zJykM12HABAfUFgKNyf6
+ Hs2YTb/lgZ4XScru1OF62aTlNft65MKjMTrlKHt2f6fGL2ex+36JBWM+nty9Xv0qee+NtbQ
+ 76U2HG0XbaHOd3ofOUez7Hvw/AydyzWOW5RoLJvj38ZrS8Jho3lq/2vs7MkpFMS48VHX1qj
+ XnuZ6gdBYGV5QktOve0zTHsOn/MpMoRSfPCUsoO2viP8NWg0KYJh014Q4CWgJryWjd6eMDD
+ FTywDQCY/B4Lup9XxyWINARDjDMR19pE6J1vzi55tErsEQ/jYJBSOlkUPGfQ==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-rsa
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-rsa@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-rsa.
+Segunda línea con acentos: ñandú.

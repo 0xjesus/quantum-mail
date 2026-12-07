@@ -1,0 +1,10 @@
+From: Ana <ana@org.test>
+To: sofia@correo.test
+Subject: caso dmarc-p-none
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dmarc-p-none@org.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dmarc-p-none.
+Segunda línea con acentos: ñandú.

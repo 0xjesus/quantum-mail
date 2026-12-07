@@ -1,0 +1,44 @@
+argon2id	contraseña-de-prueba-1	$argon2id$v=19$m=32768,t=2,p=1$c2FsdHNhbHRzYWx0MTIzNA$sQ/dT7CtNurWtacacXEDy0VQRfyplZ80Oul+EQFY/z0
+argon2i	contraseña-de-prueba-1	$argon2i$v=19$m=4096,t=3,p=2$c2FsdHNhbHRzYWx0NTY3OA$Wsz2GAeHRmSySrkAcMuwSntwEuhUKnUM7LgdKaEZimM
+argon2d	contraseña-de-prueba-1	$argon2d$v=19$m=4096,t=2,p=1$c2FsdHNhbHRzYWx0OTAxMg$cu6YZbxNKSVibf722By/pRGqt/OYAFGseery+IE4Vkw
+bcrypt-2y	contraseña-de-prueba-1	$2y$06$xKzEGC5fWymcZdDFOlHDG.d.DsV28DpH2I4SgLlzRR.EoxbQ1mACC
+bcrypt-2b	contraseña-de-prueba-1	$2b$06$NYzDHmOXQs1kxiJJF/5UOuj1N/6ASg6PSra8SglceQC31h6KRYPFi
+sha512-crypt	contraseña-de-prueba-1	$6$sal512$S3XbCCBUnYRV0RJ3W/AY7l9Npjd23QnFlrb17Y07XJK68ld0P4cQtCGLOMX6pQ8qz1jq6cOjS1F5W5HX91YAm.
+sha512-crypt-rounds	contraseña-de-prueba-1	$6$rounds=7000$salrounds$FDKZp.IqIf5iDunk7kID9NpAh2GfOy31aJKVjbVl.Q7qkNtzzqpVGS19sEIfPxUVJCzmQaUuPpQhwTGRcFzLq.
+sha256-crypt	contraseña-de-prueba-1	$5$sal256$FCzdlgkT2L2w.sX4mmeBG.Sew6lcxgXAZQN0hOAqv1B
+md5-crypt	contraseña-de-prueba-1	$1$salmd5$eWjbDIlk/3aP5vBcfS8ma.
+ldap-sha	contraseña-de-prueba-1	{SHA}w87vFk4/fupwCK/lWFAfbaZrw5o=
+ldap-ssha	contraseña-de-prueba-1	{SSHA}xvNNXJD+SohYt1rmpM4uc7XA/5FzYWwtZGUtbGRhcA==
+ldap-sha256	contraseña-de-prueba-1	{SHA256}aORkHrl9AHnYzGN8noMeK8h13TgOAO1d8WFDBC3JB1U=
+ldap-ssha256	contraseña-de-prueba-1	{SSHA256}E+Nq+dIjKQ9wXHU1bljSF1FD9VJpy7sF/xVwmEoLwodzYWwtZGUtbGRhcA==
+ldap-sha512	contraseña-de-prueba-1	{SHA512}5IuZBGLqQSiDQyttabPX5Gxd5kB6y5FOzxw8cmZSf0zbsNJHptDgnJJQ0j65DSa0Cc2EETddqfLvPB9SuX511Q==
+ldap-ssha512	contraseña-de-prueba-1	{SSHA512}SeWJUwwsWeGe8egNsSpsjCCbA6jh1ieH3vHHEm82IJWd3+qi7Kxz1RvGBA+LlRVX/gzrpFcLKUNUwKjeDyMKSXNhbC1kZS1sZGFw
+ldap-md5	contraseña-de-prueba-1	{MD5}2F16KnEoiQRjVeav67+99Q==
+ldap-smd5	contraseña-de-prueba-1	{SMD5}KY0UbLzz51T32surNmn8R3NhbC1kZS1sZGFw
+ldap-crypt	contraseña-de-prueba-1	{CRYPT}$6$cryptsal$qO0bioIrrIEGFEzMX/T1K4u6mw/v5mWKCIuvvk0aQMlVxsm/vgfBjDavp2wnpBr/52F2nLHgOZYhPhLgqaDG40
+ldap-plain	contraseña-de-prueba-1	{PLAIN}contraseña-de-prueba-1
+scrypt-phc	contraseña-de-prueba-1	$scrypt$ln=10,r=8,p=1$c2NyeXB0c2FsdDEyMzQ1Ng$0CLKLR3cvTgmKzNFMl9Nw+Dd+U/tH+cbg/MUjJFgv2Q
+pbkdf2-sha256-phc	contraseña-de-prueba-1	$pbkdf2-sha256$i=10000,l=32$cGJrZGYyc2FsdDEyMzQ1Ng$06XnDjMptBC56LtgfLAdXEj7nc9nPgEqaTCtO1m3B+I
+pbkdf2-sha512-phc	contraseña-de-prueba-1	$pbkdf2-sha512$i=5000,l=64$cGJrZGYyc2FsdDEyMzQ1Ng$i8dveWnTwUd3/t4j9kRw2nhF56eJr7BsqMp6XYYIEPFP4mqZNMuyPkbO0mfZyyMUAFAktN2MWmV0jdF7UGAmIg
+argon2id	Otra Clave #2 ñ	$argon2id$v=19$m=32768,t=2,p=1$c2FsdHNhbHRzYWx0MTIzNA$KLU7vojs11qk9OcTa0nUfQjcqnQqAM7Tpuvp2fPuEV8
+argon2i	Otra Clave #2 ñ	$argon2i$v=19$m=4096,t=3,p=2$c2FsdHNhbHRzYWx0NTY3OA$DIduyWedvfF23RaL/bf7BQKK4CAQYDZ1yjKppS0wELQ
+argon2d	Otra Clave #2 ñ	$argon2d$v=19$m=4096,t=2,p=1$c2FsdHNhbHRzYWx0OTAxMg$q0dsG40DAXP4213zoepod1hKFbjNrFzIv5DR4lv++8M
+bcrypt-2y	Otra Clave #2 ñ	$2y$06$1XfVEVQthQNBYA8zRUNwCO5TdFqGZE326L0jx7VZlT/p/Sz6OfsHu
+bcrypt-2b	Otra Clave #2 ñ	$2b$06$l4hoP7kl.8Rh.2AHF0iWRO9ltu85k5WMdIZnFr.vYgJ0YH.3oXDYC
+sha512-crypt	Otra Clave #2 ñ	$6$sal512$Zhk.1skAfvvU9pg2AnH40ecU6mxnxnzL89m6xQNeYkRvH.Ow7nj6E4wXF/rinvM1c6jfU7qxBHQZurOB.oweX1
+sha512-crypt-rounds	Otra Clave #2 ñ	$6$rounds=7000$salrounds$sxvCJ7MZ/gOKbra1ppopTKTgrTJKmMO.CyD8TCwkchf9kEbZNjf3yh2czOT5EE1tbMEXe8B4pczYiAFEUNiwv/
+sha256-crypt	Otra Clave #2 ñ	$5$sal256$jXastkJRf3aXvMGhkDTW5ony6xXZNmXSIzb32EM.ebC
+md5-crypt	Otra Clave #2 ñ	$1$salmd5$ITeCT/342zoGBmhJGRZuH/
+ldap-sha	Otra Clave #2 ñ	{SHA}Yrtr1oqb4SUhGUpoZixKx9o8DTg=
+ldap-ssha	Otra Clave #2 ñ	{SSHA}026a1yMarBkfyiqUgV0llV/4n6VzYWwtZGUtbGRhcA==
+ldap-sha256	Otra Clave #2 ñ	{SHA256}cp856kJLAYhpxeH2TzeJn4OlSe49rLt91ZeMS5fsJ+c=
+ldap-ssha256	Otra Clave #2 ñ	{SSHA256}l63mmPl2anjnqSjOcqBc3hwPx6+jhA9sJvv/NoHGGwNzYWwtZGUtbGRhcA==
+ldap-sha512	Otra Clave #2 ñ	{SHA512}ERR5vltLi6uIutsQs1hjqI+C/Rdhvx/ZFLrZqLJyg2dNWOPASuGfMZiZekunOCHIhIO3ecciT0G5iinUd+Q73w==
+ldap-ssha512	Otra Clave #2 ñ	{SSHA512}TfQ4fmQgKwRaw0e+yOPAoAf7RTmweD/T6wIziXCTWHO2yIWr7tn5XGHDYOLienyHw1szpDuyctV0yynMVihwlXNhbC1kZS1sZGFw
+ldap-md5	Otra Clave #2 ñ	{MD5}SAFCAKFWKV6v0ck0Aykr+A==
+ldap-smd5	Otra Clave #2 ñ	{SMD5}NURF49iEiK/eJ8/Lndo0yXNhbC1kZS1sZGFw
+ldap-crypt	Otra Clave #2 ñ	{CRYPT}$6$cryptsal$vCObagPdKGnEKI/QpiglLe.3F/yscOmKYLYaDaC/ZbTP83Aaf7C0eGfHJODTrOrh0DCIHybIAOILHuRIIzmBV.
+ldap-plain	Otra Clave #2 ñ	{PLAIN}Otra Clave #2 ñ
+scrypt-phc	Otra Clave #2 ñ	$scrypt$ln=10,r=8,p=1$c2NyeXB0c2FsdDEyMzQ1Ng$CHIlKCbDXwr3ZPMvbyTihR8wXlTz2d9mT0rBGAl6J/4
+pbkdf2-sha256-phc	Otra Clave #2 ñ	$pbkdf2-sha256$i=10000,l=32$cGJrZGYyc2FsdDEyMzQ1Ng$Ce84XVmK4mvyfAfgAwLQoP30aJfEkvzkAw8TH1/tk7I
+pbkdf2-sha512-phc	Otra Clave #2 ñ	$pbkdf2-sha512$i=5000,l=64$cGJrZGYyc2FsdDEyMzQ1Ng$8RGWuP3+Plb9iivSvJ0SAl4EKb/K/11CXNRw9X2LuJn78IkOeXDm2tVAt3SIpkvIdyOSZaRNpD4j2TvQ9VZ/DQ

@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reenvio.test;
+ i=@reenvio.test; q=dns/txt; s=a1; t=1796680224; h=from : to : subject
+ : date : message-id; bh=Lwzr4czZ4wV+Psr0QH6BjNXHOQ1rJT22COJ6Ni3GOXg=;
+ b=BNIBfzsp/H/O+ylVCnWlFSp2yI5oQBPFMPckXMG+EZtz36YQo72PK1QAP7biGgt386Q/e
+ lPngxB6lyEMT/z6xkPU7Ra3XXxCfZq2HqrwJL6AdYcN7cL71I8mzin0mGGUZ+t8IESwXlNh
+ zsXxbTKTrr3X5iKkRA5CbxWAXdXpKyOXRvp9FTscq/KrrmHgujuFRorxD0iiQVTKbp+8izX
+ P4AzhE4Uk2Sw6f0iSlfJloUY/62T1bbFGHhI88nofmLaFbv3vrkIhi812EXgENNxMjQ71T7
+ LDdrrWeqLyTeNlh8gvT0DaeOvHyYMfZBhfAE4GXcIAG0dDf8DWPjznnDBdRw==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-tercero
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-tercero@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-tercero.
+Segunda línea con acentos: ñandú.

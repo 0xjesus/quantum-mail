@@ -1,0 +1,36 @@
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=reenvio.test; s=a1; t=1796680225;
+ b=VwHOEfsLGPVwpIdS3XzcY4YxOeHBIPf17qWdAWHlfLFQ0wdq5UIwacJEzHVA8zWbltokW
+ YMNDZ3JCMTRj3w17hu64Q48VFkYcQnsAF/AoEKoFr7NKv5nCS6SjUu7oRRPibT0qt9KFftI
+ PzXDGILIB5MpjR0KiTpui6A4+FS60RaaN3ISr3Ffpx7atLsgyqtLvFpTOxOadQCJfUvKBCq
+ +AUaR3UPM1GEO5BBU8uj1GVCmMLFcO39aCVe7omUX003DVMAySTKSpCNtmBSx2TnTqwtoi1
+ 9AuNwBjDPNY0MM0BGmgUEpIi4XTPRQl2iBCpem5/I8c5VDeuLvwXoeXQ5MSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=reenvio.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=GIILnZkKuHeTIdsxw935fOAtJsibqjjXW7KgpayfM34=;
+ b=CWordC7WQxn4Pcz5wSMMG6vbFK8FuoiUmps6czK8xKmsHF5G/EapBC2F6VkHPzC7a+Kpg
+ qYO/HUuyZk740FYc22/wOGiOYEmvUiodGEixddbfID7jiAHdfVOzrPwLoh7ooWajbjBGLFR
+ uK+IXuCWuXizfZUlB+qkZY6Hdmi33ItQ0KCC/cnF0eMLyfZy/g6Ruu8GAZaiO0z83FBWVEt
+ QthOAf3xTnpwu6Svp84yLXqjBP6rTY+n9guer3P53Egi6Us6xWUFz4nRhiZQUtdCXUYpHP5
+ TcIhCaNCINCSkxBPcqOx75RUBii4ppaYJ1K8fPjgvkYJRCeCCIQfKOiu392Q==
+ARC-Authentication-Results: i=1; reenvio.test; dkim=pass header.d=pass.test;
+  arc=none
+Authentication-Results: reenvio.test; dkim=pass header.d=pass.test; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680225; h=from : to : subject :
+ date : message-id; bh=GIILnZkKuHeTIdsxw935fOAtJsibqjjXW7KgpayfM34=;
+ b=QCK8FRlOGbTQ/n+AzLPkMSWrM1/4pGGHRrODNulFD66Yj3ZGf7QVHOcll6Qujxtk2aAc5
+ znWJ+x3wB8QDdmavyB2aSbGp5O9ApxUEgWm+YxuUE9q5Y7iEplS8zp6BRuPFDEdhUlJ2VhI
+ Pd5EryYaPrJebp4Nrrzhqt/susrGExxZX9KSJr2ksem4YTzy1gi2MQmtDXBTV+Uxq5y3dNN
+ lKNFVifJ1ZXwNtnZ/KY1WG8+Dzdu7xduk9HH5qs7zQtB0MN6cdwVmAeKuKTQvqvDaOkixay
+ RtFZX/uPZNroqM8LFep+PqyHmCA+l95aj6sBD/PmP1TFeTLVaUooH93uXYCQ==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso arc-sin-cambios
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <arc-sin-cambios@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso arc-sin-cambios.
+Segunda línea con acentos: ñandú.

@@ -1,0 +1,19 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.pass.test;
+ i=@mail.pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to :
+ subject : date : message-id;
+ bh=+dLn+qlJvUB2dPEoYZy17UfRIIJWh4K8HDm0AWDoaqw=;
+ b=Tzse00hf6c+E/B06GcdVW4J30bntA4q8xM8HJx2nRnKeIlMiQgiFdgiNC2VBnahy8uNd4
+ q1yAiyOAC9OuydkhsYtznx9z0OcvcZBkhS8EkRhPQ+YBLDm31yWVhwkVHMumi6jMpY1nGIH
+ +ecMtuBE+XccXb3LyWXITpvMaE6LTZXLEZqg9C4k6md727eJ8XEPdNFn+GVIHeCMEjfE9Nm
+ 2jT/ESZGgORf2uLF993HLPC1q4cN7/h2t3IJbxk7nzSrQ253jMc90wvNSf3SB03DGQTQ6hG
+ IF4SYa+MxBL+kuAe7g041cnD7K/kJaxAUsKnSvtludVFuMp1F8HAqXtdTjSg==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-subdominio-relajado
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-subdominio-relajado@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-subdominio-relajado.
+Segunda línea con acentos: ñandú.

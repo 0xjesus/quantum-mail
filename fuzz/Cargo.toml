@@ -1,0 +1,48 @@
+[package]
+name = "qm-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+qm-smtp = { path = "../crates/qm-smtp" }
+qm-types = { path = "../crates/qm-types" }
+qm-imap = { path = "../crates/qm-imap" }
+qm-store = { path = "../crates/qm-store" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "io-util", "time", "macros"] }
+
+[workspace]
+
+[[bin]]
+name = "smtp_session"
+path = "fuzz_targets/smtp_session.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "smtp_parsers"
+path = "fuzz_targets/smtp_parsers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "imap_session"
+path = "fuzz_targets/imap_session.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "imap_parsers"
+path = "fuzz_targets/imap_parsers.rs"
+test = false
+doc = false
+bench = false

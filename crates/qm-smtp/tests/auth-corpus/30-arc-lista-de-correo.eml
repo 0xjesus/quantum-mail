@@ -1,0 +1,37 @@
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=reenvio.test; s=a1; t=1796680225;
+ b=IHRiFf5S032xPO3CpASAIOWGGDSC8BYZeySO5egccGYxSm1GvDVAM3q19aVwmQDj/rYgm
+ 4tR1hocI/GhGJE1sO/FwqNlVmYFNtwITWMSoomvblLBeufTjUq82X0Q5Ipv5V0nODVUKc9l
+ rVoCVDwab3iyWjkmyuIMJ11i/yPIJwJsI7SncbaXCusFh8QHaNv2vVD7gVbhyZL/ZkaqgWd
+ ClkuiFVdBCxoUYK6WJaNTUJkqJe3jbOssC+Em+2YQ4xiIzwr3bHg62B2JEXviE93wS/JiDw
+ us5Oxyn1CknKUUaJkB81pEUvjKXWdtx6Wi+iPZ5u/ptfeh7+RXKLbnRgaEQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=reenvio.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=FNFLuaZ+zPRC2+6rg63HyMSULd9DZ0baYbnqdStWRy0=;
+ b=lk5WvQjx83dc8jKzq/oZv3T1nzOd+afYkNrQ3UEQ379NadayOYEeF807muDwcKFJeI3lD
+ 9axKLBK2mJtylm1V7ff9TrP/MoqaKCX4bTJAXyVOs9mRbCLhl5pVvC20jDiIAYkxG5/XduS
+ fZVh1gOeOMMrVJ/mby+TQ4c/mGaHSbymFyyj6dQLxrNNKIWE3MZqnFnd28G9CjMLs0BAau0
+ BVv1VNAS7cxSXqBBJp7kiqSyWUktQf7weg9r+Ojp2dmyxjWDoWVx6y1OzJrJa7mBkAdFmq0
+ qymtVV319YmJBT1TXE17wp9wS7fIVMOYHkNrSSip9Gi4MxgQJi/EsdoqziUA==
+ARC-Authentication-Results: i=1; reenvio.test; dkim=pass header.d=pass.test;
+  spf=pass smtp.mailfrom=pass.test;
+  arc=none
+Authentication-Results: reenvio.test; dkim=pass header.d=pass.test; spf=pass smtp.mailfrom=pass.test; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=FNFLuaZ+zPRC2+6rg63HyMSULd9DZ0baYbnqdStWRy0=;
+ b=7FFa0/QLqfvlxTbBIpNJJupL9zasmgzYVHkOBUoMKreCZ4iueCcDPLzQK3csw7P7g9tiC
+ pkDg/dG/bQ8F5Qe0WFoRRBCQG7zvcfPYVGbaH4zgCRcLIKADgqdHy6iP0LpJxKsRHdKMW+c
+ u3b4Q66oP652FLVuTJxiRrJY227fbeSp48mruR3UXUMsL9ZU0AB9KXc2RDGATxOBKYKg2uc
+ 5xJstd1q8cHTauqvt30EQDVMFipFwCS/1/kBK/5BFHKdCmBh7OJABXB79DaAI+cKyXhZ5k+
+ ZQWBJ8qk1E0yXu9Umx6L29FvBKvLJ8G/I6w6eC6NvJyG+0SyYLU/txkS+jQQ==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: [lista] caso arc-lista-de-correo
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <arc-lista-de-correo@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso arc-lista-de-correo.
+Segunda línea con acentos: ñandú.

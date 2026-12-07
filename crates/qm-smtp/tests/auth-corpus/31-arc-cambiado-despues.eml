@@ -1,0 +1,36 @@
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=reenvio.test; s=a1; t=1796680225;
+ b=cSKpnnA0XOmjugncXLPEN4OPDifEVFd9Z5YIeSLZkg+RgaW5xm5Ip0x3tX5GUJ2iwii8Z
+ Dr75pglSsn+NaH4iEJ6Uk2I1YRoI+gZUjLircPy5yx/y5n05PTfxkWq/5BvTn46w/I62PX3
+ N1XqdFkLadh96ZKK/VBku+UuUtf26g9MAB9AN8WaPTO1i5z/otYP1pwf8r7/Q0QmWEJYWcH
+ QqNactFoqFfOyzBIyY/ZvE6fMiOs27CQWq9JgzsEaHW5PFss2OtsNP9O5U5JfEBTb3WeA1m
+ sAiOUgTgu5g2vHmmvj2NeMXVDPEvHTlrhPBMb/ExvJbNezxPSc1yEYFQZmkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=reenvio.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=2kul3TlpmNke99eyCwE4MXO89AZsyQ4yJw3P3YC/Y7E=;
+ b=Rd2Q5ydd3YQBcFy9HBhO64RlrDZuIGkDr0TaUME82yGcJZDyYxD3DIDq6RiZf5OeQHXam
+ 7FqnVg/iG1b173rzz0m1MaFvLX2D9gqlToiOvdVvp24UR5tMFCTiTFPBhBNa2N7GVB7sFRt
+ wDplVX8sPWDYPI95b9H6RC7C6MnhQGGPRb9LjqtqCKDN0R8/URQRF2m5+VInuWS3L40Y4GU
+ QBDjwi5C4kZXyQhPZr1me9kSpdeRudthCi/pibMiM0bzUm6MY8vlDb7JI4XDeKndTN0FsSp
+ VBoZFyHHnO+CBMs70UTa7r61oEBxO4wy25ATTRGlREz3lVi5OhoDD4vgEMlw==
+ARC-Authentication-Results: i=1; reenvio.test; dkim=pass header.d=pass.test;
+  arc=none
+Authentication-Results: reenvio.test; dkim=pass header.d=pass.test; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680225; h=from : to : subject :
+ date : message-id; bh=2kul3TlpmNke99eyCwE4MXO89AZsyQ4yJw3P3YC/Y7E=;
+ b=Q15sCzKTQIsXyj4gVjj97KXtIlkmJm9iVjGIU+6MtWgyo61jgFJNeG5zxWjMUgyK9fui8
+ vCSDIfa50s29U4kOTZdAFHQUc6qnNEpyjjVuml2iLuPk9vwE44pXXhbnX/Qnp/t7EGCi3dQ
+ yrHa+DovHDoJ+Izr74CjhJp9u2pAdu0H3gT1a1o9aAFd0iPDNLl3v4odQw6nXKlnrk4rJKx
+ rm2s6xZGR1kmx3L2e7+dJw8xoCFwQKWsuZw7XuUPAw265/MBDNivenmByiSCw+wFCL3T2c3
+ pIIAWw0cbjTir0pFhY3wPmJYJcr2Q8rjPxGj32efJuFLa8d7rW7RxIivcThQ==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso arc-cambiado-despues
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <arc-cambiado-despues@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso arc-cambiado-despues.
+Segunda Línea con acentos: ñandú.

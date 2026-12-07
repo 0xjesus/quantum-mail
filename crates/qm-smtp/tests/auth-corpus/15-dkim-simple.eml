@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=KqLc/eKnAmHkuSA1OwcurMaGINDBD9+fT0eFTd1z1CY=;
+ b=W1gxHQpWYoUe/1UW2dDxUCgTVudlbOugZ3rERnWR+I4aezrhsEaGiYUyB5SEWTgXBj0F0
+ eF1LyJMO2Ozdm2LrOCHiSvr6A8jTfUQZXsXIckaPK6dE9DHWLq2b5lZdYlouj+ysEVxNyKK
+ 5xZGbz1lIjSUi4vvYAFCd5qbRygv96gjQeRw9BZkj/NbUK3uzIvJmEKnn+syph7j7Rqz9oL
+ 3sw9zHLH+NfAbQLhpJ4fpoB3TZdzbSLyRe9HH3tzwP9NXmvm5VhujUagez1sVVirXqsH72D
+ cAkOXitiyM37F7swN2Lutb7k+lyCCgyTaNOEPGjM2q3szXuWn5pLz/8R9L1w==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-simple
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-simple@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-simple.
+Segunda línea con acentos: ñandú.

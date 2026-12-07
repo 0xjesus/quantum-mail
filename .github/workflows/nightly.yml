@@ -1,0 +1,59 @@
+# Pruebas largas: fuzzing 10 min por objetivo e interoperabilidad SMTP completa (swaks, Postfix 10 000, carga, testssl).
+name: nocturno
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+  push:
+    tags: ["fase-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: fuzzing ${{ matrix.target }} (10 min)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [smtp_session, smtp_parsers, imap_session, imap_parsers]
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz@0.13.2
+      - name: fuzz
+        working-directory: fuzz
+        # El cargo-fuzz precompilado es musl y toma su propio target por omisión; los sanitizadores necesitan glibc.
+        run: cargo +nightly fuzz run -O --target x86_64-unknown-linux-gnu ${{ matrix.target }} -- -max_total_time=600 -rss_limit_mb=1024 -max_len=8192 -print_final_stats=1
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: fuzz/artifacts
+
+  interop-smtp:
+    name: interoperabilidad SMTP completa
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/build-musl.sh 4
+      - run: scripts/interop-smtp.sh todo
+      - if: failure()
+        run: docker compose -f interop/compose.yaml --profile qm logs --tail 200
+
+  interop-imap:
+    name: interoperabilidad IMAP completa (imaptest 10 min, imapsync 5000, mbsync, testssl)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/build-musl.sh 4
+      - run: scripts/interop-smtp.sh preparar
+      - run: QM_MCP_OPTIONAL=1 scripts/interop-imap.sh todo
+      - if: failure()
+        run: docker compose -f interop/compose.yaml --profile qm logs --tail 200

@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=nokey; t=1796680224; h=from : to : subject
+ : date : message-id; bh=543filRdlZmrYTFtI6EQTUj4FphObUb3mTBYszeRAp0=;
+ b=PgAMB6Woe71xkPR/yMKbKl4zjDdIAfinxr78ROLvjjZ1rrn3aWNvJFKFejooWlWPqzwI5
+ hrRDreoa87NBaeK4+zoBWjtEqouYUqkg4d2YbAS3UOe4YVmIO7uhl3y16jZ+LwirWduiL5p
+ hPIWO6pGbjJN4kCnYO581if5SdpUmx3zxbByfMmFheYFlo8XxEllCmTM5OCGtt5cJbyBWBX
+ t7U2d27xsbU+rvc4ZyBl57MjkX6WU+tRqGTRE0Q/rC+DlarvnDIkKqyyEZFbLlMtFNO9VWU
+ JUcHMHc3D/5PDWRpAOUnJnfEqtkhm6456jrOl66NIqVuN5bg8t/kHQ5rm+UA==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-sin-llave
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-sin-llave@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-sin-llave.
+Segunda línea con acentos: ñandú.

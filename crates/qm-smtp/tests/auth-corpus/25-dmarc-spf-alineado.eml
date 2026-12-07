@@ -1,0 +1,10 @@
+From: Ana <ana@quar.test>
+To: sofia@correo.test
+Subject: caso dmarc-spf-alineado
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dmarc-spf-alineado@quar.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dmarc-spf-alineado.
+Segunda línea con acentos: ñandú.

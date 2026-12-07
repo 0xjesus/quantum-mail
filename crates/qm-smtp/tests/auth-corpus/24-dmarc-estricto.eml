@@ -1,0 +1,19 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.strict.test;
+ i=@mail.strict.test; q=dns/txt; s=r1; t=1796680224; h=from : to :
+ subject : date : message-id;
+ bh=98AQGOktCdmIZy8tBX6jyK9m84l1+d/d1c96qenCokk=;
+ b=YXQ+kcHv0XsyOeIVg6G2FD0+lEtUMAqYA26iuk79z/S1q5i0m7DTxmfNx3p/levlZ0SS7
+ WAZhsnUisHeML/hWsNCHup613H/HnCc9z+ljsULV6tnIu8+DJxTa184Uxd8UR+Re8StQ5dK
+ +S1uju+t/pXdFxz/4LPbOPqu8/oIqhs9RT0dOmIPY4W7z+iJREjtrxyfQIhHzcArKPUnRcI
+ 4KS0BEjIxJbLRxhUhJHJiBRuh5wXq9s1simgbTXhsQX+srf3onLJOSPYtIUGCE/mfUPrPoR
+ 3sIWnPDu+qAvJTfsS1EK8xGnmtRrdTE665ehKGRv7BirYDWN0hKNYvpMW1+g==
+From: Ana <ana@strict.test>
+To: sofia@correo.test
+Subject: caso dmarc-estricto
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dmarc-estricto@strict.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dmarc-estricto.
+Segunda línea con acentos: ñandú.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Respaldo diario de quantum-mail (04:30 UTC, fuera de la ventana del respaldo de MySQL)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

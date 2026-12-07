@@ -1,0 +1,19 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=revocada; t=1796680224; h=from : to :
+ subject : date : message-id;
+ bh=CEcWdUgxhM4OomwEibDeUzsUtfKdI/JTgYmHI6PltT8=;
+ b=jdZaRJsQGGS4PLYLbQQg4Wg+SVIeEyhAfiBAGqUzlXX9lTsREQxdhgbq579lWbumhhz6M
+ axhcQ53ToVBKQS1R8GYRayOF3SBBINmoHIB7yUvwo4ApE/xLlBwj6K/HCTb/89vyV94c7YM
+ yx48eJZKGzd1MjICk4JgsEXW0dqKJZ7OhrjCOMbcjLqZRM/R+UyAQLZ0peDgyYDGQWmejHU
+ 7UaGTSPE04J8FDU765UqRi5wz2d8PDIBEwLsq58VMIfFUwEPrU0aa0yWQ2dHdqSrvHJ0pJ6
+ hq/+SYiOw+5Y2sMkmJQSpFNwy6dxPgvseZH5EY7/HKmyR+kMojXeVjLil3Aw==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-llave-revocada
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-llave-revocada@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-llave-revocada.
+Segunda línea con acentos: ñandú.

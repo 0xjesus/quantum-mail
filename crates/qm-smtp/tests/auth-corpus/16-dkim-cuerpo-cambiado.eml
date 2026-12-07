@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=Kfj4JQ7jJNOpKVgpzAdo98FUygZsVOGnoHpLLGm9EK4=;
+ b=lqRhZ8iPhORovMxJ6HgWNKi3wIjZU4j2QVmskGQtg1HjDQsC70Fsv2UJ+u7g8jxsNf+ow
+ oCw1Lssu5OYApwqPSOHsUUvR3CGd5TNTZD/SetwPtQBTLAzVDgjaXck92GwLlpbnq8Cmofi
+ chYUEEbm5wtGA/EPgUAGZ3lTDTU2CP8EqEwcRPSlzF8XUWKqgYHd6CaIq0Px1LSwbih/9Ox
+ UvozXQ7zB5Ljv7libnkBXYwwJFp9owzCc4gyywLOqND+szag+zzI4oHDu4EuGD5InxJ2/2L
+ fKSsBg6TXjMklgLpBfYidFrgm8wQQ0Kd+XsLHXzurrq9Lutn1FL/ttUfrtrg==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-cuerpo-cambiado
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-cuerpo-cambiado@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-cuerpo-cambiado.
+Segunda Línea con acentos: ñandú.

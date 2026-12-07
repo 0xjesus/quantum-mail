@@ -1,0 +1,10 @@
+From: Ana <ana@sub.org.test>
+To: sofia@correo.test
+Subject: caso dmarc-politica-subdominio
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dmarc-politica-subdominio@sub.org.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dmarc-politica-subdominio.
+Segunda línea con acentos: ñandú.

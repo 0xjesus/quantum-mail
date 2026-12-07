@@ -1,0 +1,18 @@
+[package]
+name = "qm-deliverability"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+hickory-resolver.workspace = true
+
+[dev-dependencies]
+qm-testkit.workspace = true
+tokio = { workspace = true, features = ["full"] }

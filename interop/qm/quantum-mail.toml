@@ -1,0 +1,31 @@
+# quantum-mail dentro del entorno de interoperabilidad. Límites altos para las pruebas de carga.
+hostname = "mx.correo.test"
+data_dir = "/data"
+master_key = "/qmkey/master.key"
+
+[smtp]
+listen = ["0.0.0.0:2525"]
+max_message_size = 33554432
+
+# Envío autenticado (465 en producción).
+[submission]
+listen = ["0.0.0.0:4650"]
+
+# Lectura: 993 en producción (aquí 9930). El puerto en claro es solo para imaptest/imapsync dentro de la red de pruebas.
+[imap]
+listen = ["0.0.0.0:9930"]
+listen_plain = ["0.0.0.0:1430"]
+max_connections_per_ip = 1000
+
+[tls]
+cert = "/tls/server.pem"
+key = "/tls/server.key"
+
+[dns]
+servers = ["10.231.72.53:53"]
+
+[limits]
+connections_per_ip = 500
+messages_per_ip_per_minute = 1000000
+messages_per_sender_per_minute = 1000000
+failures_before_block = 100000

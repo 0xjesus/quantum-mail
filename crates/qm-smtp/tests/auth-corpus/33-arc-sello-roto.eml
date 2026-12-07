@@ -1,0 +1,36 @@
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=reenvio.test; s=a1; t=1796680225;
+ b=AfFftSSGdr7ZlW8pNS9MbSynmQfsgbOQqcvkuKs7HKZsXuHoAs/iHEVHnzzI2u98FBDb1
+ dzaCFRL9Z1OdbD/BePUH8YQ30SNoMXvKYiJJLdxcnGqH/YN+01qyukypsej/Jyvtk4QhrFu
+ 0uYDScqG4VTkDu1ecMZPVm9/6hoXzSIcjtJ2uJ7e/McdCh2otWiGgT5vr/TZaolzOfVu8HP
+ GuMQVTr3IhYMoSrnHCaKX9KH2TMdk7l2kL7pSxw2zQmS5BSWkFIFOV3EMaTN1DqrIXXhaVn
+ yxbElOm2fIWzAeMeVU6/FCZ6VLqiIkrJZ9YVoNzTAN+pqSsXGCtglgZ9OzhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=reenvio.test; s=a1; t=1796680225; h=from : to : subject : date :
+ message-id : mime-version : content-type : from;
+ bh=te/lX6MO7dZLNxMSzcai5wIdYdy9tp8Z2Yu0bfQfYo0=;
+ b=k06nx71dB1qrgWZ8pjxsRbQY9eP+jPUwVwaab0aLCRx3EOppfFQ3QsFmCZvKZZ4+OiKnk
+ C+v2GG1QPm0QktKkkuTA2bcBA1axkKcC35Jgbg0eHWNsz98oyfj90ciJUJUGYR2ju0imO0+
+ UeXNdaQSbRW73xWZdiIfZFZQ1C9VIZLLCx8OHaEAzFv/Rp5mJ9e30n3N61VfOB8hl9K3+CL
+ J/tdd4ncQOBwN1X0UB7IxdQTk1SiEx79jtIj9lyJ/1uhqWk1ysr1Gsp0f07ck3ySm91BYqL
+ Ymphc3uM5d5PyGQCbK7UKr7ZreORKd7FZ21lzFuwjKr0dZ/Xbx7bCWXbqaFQ==
+ARC-Authentication-Results: i=1; reenvio.test; dkim=pass header.d=pass.test;
+  arc=none
+Authentication-Results: reenvio.test; dkim=pass header.d=pass.test; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=r1; t=1796680225; h=from : to : subject :
+ date : message-id; bh=te/lX6MO7dZLNxMSzcai5wIdYdy9tp8Z2Yu0bfQfYo0=;
+ b=w8UFWDkdEc8DbSn/pjdEfz6jNk9Qh0l5+aZFFgvO57YSbhcUeNYOblHU8b3UNaRoLRWfl
+ 2eEWxU8u5dBN+FQiMJyxBy6d//8zP0xa12q+SRT5vcfOQXO7h4OWK0MIQNt3WAkmsoxUAit
+ y560RL4gUFDtddT3hSUIavk12g7xdngo44oVCyDfzm67KbVk3hDkduAU3swOZnRhY42+hXw
+ o3UMctd1nLuiQ3mBdvC+TRLxqSL8pNBb2q0itLY1wL/B95cMarCQYJLnFeiW6G2QYVCTWxB
+ FuN1QOSJDlk+LQMZQXUVcsDuU23km8x/5+dfCbE2avgC1ehwyt/96NPLsC/A==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso arc-sello-roto
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <arc-sello-roto@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso arc-sello-roto.
+Segunda línea con acentos: ñandú.

@@ -1,0 +1,15 @@
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=e1; t=1796680224; h=from : to : subject :
+ date : message-id; bh=zL3/hBNjxCopByeoVWk51WSWoDsZBeyuMYb1LU57kL4=;
+ b=sapNYlSn9y4onmSIXsjkaElrC8gYCaris5TP/nGquAR0oeTYWoYm60zB7k0Ctu88d+rB7
+ MuGWXQMOKjVIuv/Cg==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-ed25519
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-ed25519@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-ed25519.
+Segunda línea con acentos: ñandú.

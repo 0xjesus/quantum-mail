@@ -1,0 +1,65 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+authors = ["quantum-mail contributors"]
+
+[workspace.dependencies]
+qm-types = { path = "crates/qm-types" }
+qm-store = { path = "crates/qm-store" }
+qm-auth = { path = "crates/qm-auth" }
+qm-smtp = { path = "crates/qm-smtp" }
+qm-queue = { path = "crates/qm-queue" }
+qm-imap = { path = "crates/qm-imap" }
+qm-observe = { path = "crates/qm-observe" }
+qm-api = { path = "crates/qm-api" }
+qm-deliverability = { path = "crates/qm-deliverability" }
+qm-migrate = { path = "crates/qm-migrate" }
+rusqlite = { version = "0.43", features = ["bundled"] }
+blake3 = "1.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal", "fs"] }
+tempfile = "3.27"
+proptest = "1.12"
+hex = "0.4"
+clap = { version = "4.6", features = ["derive", "env"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12", "logging"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }
+mail-auth = { version = "0.17", default-features = false, features = ["aws-lc-rs", "arc"] }
+hickory-resolver = { version = "0.26", default-features = false, features = ["tokio"] }
+hickory-proto = { version = "0.26", default-features = false, features = ["std"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "std"] }
+toml = "1"
+aws-lc-rs = "1.19"
+base64 = "0.23"
+rustls-native-certs = "0.8"
+mail-parser = "1"
+qm-testkit = { path = "crates/qm-testkit" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 4
+panic = "unwind"
+
+# Dependencias optimizadas también en pruebas (SQLite y hashes sin optimizar son muy lentos).
+[profile.dev.package."*"]
+opt-level = 2

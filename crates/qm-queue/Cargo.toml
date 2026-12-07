@@ -1,0 +1,37 @@
+[package]
+name = "qm-queue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+qm-observe.workspace = true
+rusqlite.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+getrandom = "0.3"
+qm-smtp.workspace = true
+qm-store.workspace = true
+qm-auth.workspace = true
+qm-types.workspace = true
+mail-parser.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+rustls-native-certs.workspace = true
+base64.workspace = true
+mail-auth.workspace = true
+aws-lc-rs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+qm-testkit.workspace = true

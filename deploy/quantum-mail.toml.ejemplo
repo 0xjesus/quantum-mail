@@ -1,0 +1,34 @@
+# Configuración de ejemplo. Mientras corre en paralelo con el servidor anterior usa puertos alternos solo en loopback;
+# en el corte se cambian a 25, 465 y 993 (ver docs/MIGRACION.md).
+hostname = "@HOSTNAME@"
+data_dir = "/var/lib/quantum-mail"
+master_key = "/etc/quantum-mail/maestra.key"
+
+[smtp]
+listen = ["127.0.0.1:2525"]
+max_message_size = 33554432
+
+[submission]
+listen = ["127.0.0.1:4650"]
+
+[imap]
+listen = ["127.0.0.1:1993"]
+
+[tls]
+cert = "/etc/quantum-mail/tls/fullchain.pem"
+key = "/etc/quantum-mail/tls/privkey.pem"
+
+[http]
+listen = ["127.0.0.1:7380"]
+
+[alerts]
+notify = "@NOTIFY@"
+
+# Espejo del servidor anterior (Stalwart en 127.0.0.1:993). Se quita después del corte.
+# [mirror]
+# host = "127.0.0.1"
+# port = 993
+# server_name = "@HOSTNAME@"
+# master_user = "admin@midominio.example"
+# master_password_file = "/etc/quantum-mail/espejo.clave"
+# interval_secs = 60

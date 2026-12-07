@@ -1,0 +1,12 @@
+[Unit]
+Description=Revisión diaria del DNS de quantum-mail
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=quantum-mail
+Group=quantum-mail
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ExecStart=/usr/local/bin/quantum-mail doctor --config /etc/quantum-mail/quantum-mail.toml

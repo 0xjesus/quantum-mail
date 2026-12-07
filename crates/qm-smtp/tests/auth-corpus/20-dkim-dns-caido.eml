@@ -1,0 +1,18 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pass.test;
+ i=@pass.test; q=dns/txt; s=caida; t=1796680224; h=from : to : subject
+ : date : message-id; bh=Rb3qumBzZVG/VY5HidRA/2GrChzlQ+6jWQV6+BUgKIo=;
+ b=JjHkI5uUEaMcU4cDFaiekP+oXzfxF9SXiznRabdF7NT/nvSMUwzOyUbws5kl77Wf8B0YU
+ HLX2wNf6yyO8tcjoGqShiROJ7lG2i8vRzrWQg6CdRBfN+OViQS60c1aWqHENRzTMipPOB+o
+ V0/4yta2MIoWqy+g7H8S1u3XJDaSn6TXvKysX2wA1nPvoVX4XQRb73O810pyX4v+GtkkYnc
+ DD10Eawq9kt+Oiq/tqEK6MJ2xoHb9RYTpH/mypTgeXk/wVIN+OMDhFng0YH1+uFSqtZHskv
+ LbwLd/3NRjT8dV5uba7mHI5Fry0aPAPs405kGk1eluh3EU4pgzy8Ppwuh7og==
+From: Ana <ana@pass.test>
+To: sofia@correo.test
+Subject: caso dkim-dns-caido
+Date: Sat, 05 Dec 2026 10:00:00 +0000
+Message-ID: <dkim-dns-caido@pass.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola, este es el caso dkim-dns-caido.
+Segunda línea con acentos: ñandú.
