@@ -198,7 +198,11 @@ impl Backend for InboundBackend {
             Path::Address(a) => a.canonical(),
             _ => String::new(),
         };
-        match self.limiter.message(env.peer, &sender) {
+        let verdict = self.limiter.message(env.peer, &sender);
+        if let Err(r) = &verdict {
+            tracing::info!(sesion = %env.session_id, peer = %env.peer, de = %sender, "entrada: rechazada por límite ({r:?})");
+        }
+        match verdict {
             Ok(()) => Ok(()),
             Err(Refusal::Blocked) => Err(Reply::new(
                 421,
@@ -251,6 +255,7 @@ impl Backend for InboundBackend {
             Ok((local, None)) => {
                 self.limiter.failure(env.peer);
                 qm_observe::metrics::SMTP_REJECTED.inc();
+                tracing::info!(sesion = %env.session_id, peer = %env.peer, local, "entrada: destinatario rechazado");
                 if local {
                     Err(Reply::new(550, "5.1.1", "buzón inexistente"))
                 } else {
@@ -344,12 +349,30 @@ impl Backend for InboundBackend {
                 }
             }
         }
+        // Una línea por mensaje recibido: sin ella no se puede saber después si un remitente reintentó por una
+        // respuesta nuestra o por su cuenta.
+        let from = match &env.mail_from {
+            Path::Address(a) => a.to_string(),
+            _ => "<>".to_string(),
+        };
         match r {
             Ok(()) => {
                 qm_observe::metrics::SMTP_ACCEPTED.inc();
+                tracing::info!(
+                    sesion = %env.session_id,
+                    peer = %env.peer,
+                    de = %from,
+                    destinatarios = env.rcpts.len(),
+                    bytes = size,
+                    junk,
+                    "entrada: guardado"
+                );
                 Reply::new(250, "2.0.0", format!("guardado {}", env.session_id))
             }
-            Err(e) => store_failure(e),
+            Err(e) => {
+                tracing::warn!(sesion = %env.session_id, peer = %env.peer, de = %from, "entrada: no se guardó: {e}");
+                store_failure(e)
+            }
         }
     }
 }
